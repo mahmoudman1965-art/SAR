@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز تذاكر القطار</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0d4d4d 0%, #1a5f5f 50%, #2d7373 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23ffffff" opacity="0.03" width="1200" height="800"/></svg>');
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation Tabs */
+        .tabs-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: #4a5568;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            background: #5a6678;
+        }
+
+        .tab.active {
+            background: #14b8a6;
+        }
+
+        .tab i {
+            font-size: 18px;
+        }
+
+        /* Main Card */
+        .booking-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Input Sections */
+        .input-section {
+            position: relative;
+        }
+
+        .input-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .input-display {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .input-display:hover {
+            border-color: #14b8a6;
+            background: #f0fdfa;
+        }
+
+        .input-text {
+            color: #718096;
+            font-size: 15px;
+        }
+
+        .input-icon {
+            background: #e0f2f1;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #14b8a6;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .input-value {
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* Stations Section */
+        .stations-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .stations-arrow {
+            color: #14b8a6;
+            font-weight: bold;
+        }
+
+        .promo-code {
+            margin-top: 15px;
+            color: #14b8a6;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .promo-code:hover {
+            color: #0d9488;
+        }
+
+        .promo-code i {
+            font-size: 16px;
+        }
+
+        /* Choose Trip Button */
+        .choose-trip-btn {
+            background: #14b8a6;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
+        }
+
+        .choose-trip-btn:hover {
+            background: #0d9488;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(20, 184, 166, 0.4);
+        }
+
+        .choose-trip-btn i {
+            font-size: 16px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .booking-card {
+                padding: 25px;
+            }
+
+            .booking-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .tabs-container {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 10px;
+            }
+
+            .tab {
+                font-size: 13px;
+                padding: 12px 18px;
+            }
+
+            .choose-trip-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Additional styling for better appearance */
+        .divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <div class="tabs-container">
+            <button class="tab active">
+                <i class="fas fa-train"></i>
+                احجز القطار
+            </button>
+            <button class="tab">
+                <i class="fas fa-train"></i>
+                <i class="fas fa-car"></i>
+                تذاكر السفر + شحن السيارات
+            </button>
+            <button class="tab">
+                <i class="fas fa-car"></i>
+                شحن السيارات
+            </button>
+            <button class="tab">
+                <i class="fas fa-edit"></i>
+                إدارة الحجز
+            </button>
+            <button class="tab">
+                <i class="fas fa-plus"></i>
+                خدمات إضافية
+            </button>
+        </div>
+
+        <!-- Main Booking Card -->
+        <div class="booking-card">
+            <div class="booking-grid">
+                <!-- Departure & Arrival Stations -->
+                <div class="input-section">
+                    <div class="stations-header">
+                        <span class="input-label">من</span>
+                        <span class="stations-arrow">></span>
+                        <span class="input-label">الى</span>
+                    </div>
+                    <div class="input-display">
+                        <span class="input-text">حدد محطات المغادرة والوصول</span>
+                        <div class="input-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                    </div>
+                    <div class="promo-code">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>اضف الرمز الترويجي</span>
+                    </div>
+                </div>
+
+                <!-- Travel Dates -->
+                <div class="input-section">
+                    <label class="input-label">مواعيد السفر</label>
+                    <div class="input-display">
+                        <span class="input-value">11 نوفمبر 2025</span>
+                        <div class="input-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Passengers -->
+                <div class="input-section">
+                    <label class="input-label">المسافرين</label>
+                    <div class="input-display">
+                        <span class="input-value">1 بالغ</span>
+                        <div class="input-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Choose Trip Button -->
+            <button class="choose-trip-btn">
+                <span>اختيار الرحلة</span>
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Add interactivity to tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Add click animations
+        document.querySelectorAll('.input-display').forEach(input => {
+            input.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
+
